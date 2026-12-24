@@ -1,0 +1,2 @@
+# Ubuntu cannot run these with Windows line ends
+* text eol=lf

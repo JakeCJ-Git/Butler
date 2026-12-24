@@ -1,0 +1,8 @@
+# The core: Alibaba's agent framework, and the reader for spoken Chinese times
+agentscope[model-ollama]==2.0.13
+jionlp==1.5.33
+
+# Feature 8 optional file-reading dependencies (lazy-imported only when needed)
+pypdf>=6.0.0
+cryptography>=42.0.0
+rapidocr-onnxruntime>=1.2.3

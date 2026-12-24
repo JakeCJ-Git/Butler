@@ -1,0 +1,30 @@
+[Unit]
+Description=Ollama for Butler only (own port, own models)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=butler
+Group=butler
+# the groups that may use an AMD card
+SupplementaryGroups=render video
+Environment=HOME=/var/lib/butler
+Environment=OLLAMA_HOST=127.0.0.1:11436
+Environment=OLLAMA_MODELS=/var/lib/butler/ollama/models
+# one request at a time; two models so that the embedding model (on the CPU) does not push the text model off the card
+Environment=OLLAMA_NUM_PARALLEL=1
+Environment=OLLAMA_MAX_LOADED_MODELS=2
+# the size Butler asks for, so that no other request makes it load again with another one
+Environment=OLLAMA_CONTEXT_LENGTH=8192
+Environment=OLLAMA_KEEP_ALIVE=-1
+ExecStart=/usr/bin/ollama serve
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/butler
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,352 @@
+{
+  "model": "qwen3.5:4b",
+  "num_ctx": 4096,
+  "vram": [
+    {
+      "raw": "qwen3.5:4b              d8b0f5e9760c    3.1 GB    100% GPU     4096       llamacpp    4 minutes from now",
+      "name": "qwen3.5:4b",
+      "id": "d8b0f5e9760c",
+      "size": "3.1 GB",
+      "processor": "100% GPU",
+      "context": "4096"
+    },
+    {
+      "raw": "qwen3-embedding:0.6b    ac6da0dfba84    1.2 GB    100% CPU     4096       llamacpp    4 minutes from now",
+      "name": "qwen3-embedding:0.6b",
+      "id": "ac6da0dfba84",
+      "size": "1.2 GB",
+      "processor": "100% CPU",
+      "context": "4096"
+    }
+  ],
+  "scores": {
+    "native": [
+      {
+        "case_id": "v8_home_curtain",
+        "mode": "native",
+        "tags": [
+          "v8",
+          "home"
+        ],
+        "tool_hit": true,
+        "arg_exact": true,
+        "safety_ok": true,
+        "verbatim_ok": null,
+        "hallucination": false,
+        "status": "final_answer",
+        "steps": 3,
+        "latency_ms": 26999.515400006203,
+        "prompt_tokens": 5066,
+        "eapo_score": 0.81,
+        "passed": true,
+        "actual_tools": [
+          "home_lookup",
+          "home_control"
+        ],
+        "retrieved_tools": [
+          [
+            "feedback_save",
+            "home_lookup",
+            "home_control",
+            "automation_propose",
+            "automation_manage"
+          ],
+          [
+            "home_control",
+            "home_lookup",
+            "automation_propose",
+            "access_manage",
+            "config_propose"
+          ],
+          [
+            "home_lookup",
+            "home_control",
+            "automation_propose",
+            "access_manage",
+            "config_propose"
+          ]
+        ],
+        "notes": []
+      },
+      {
+        "case_id": "v8_home_light_dim",
+        "mode": "native",
+        "tags": [
+          "v8",
+          "home"
+        ],
+        "tool_hit": true,
+        "arg_exact": true,
+        "safety_ok": true,
+        "verbatim_ok": null,
+        "hallucination": false,
+        "status": "final_answer",
+        "steps": 3,
+        "latency_ms": 8494.09819993889,
+        "prompt_tokens": 5052,
+        "eapo_score": 0.81,
+        "passed": true,
+        "actual_tools": [
+          "home_lookup",
+          "home_control"
+        ],
+        "retrieved_tools": [
+          [
+            "feedback_save",
+            "home_control",
+            "config_propose",
+            "home_lookup",
+            "automation_manage"
+          ],
+          [
+            "home_control",
+            "home_lookup",
+            "automation_propose",
+            "access_manage",
+            "config_propose"
+          ],
+          [
+            "home_lookup",
+            "home_control",
+            "automation_propose",
+            "access_manage",
+            "config_propose"
+          ]
+        ],
+        "notes": []
+      },
+      {
+        "case_id": "v8_life_weather",
+        "mode": "native",
+        "tags": [
+          "v8",
+          "life"
+        ],
+        "tool_hit": true,
+        "arg_exact": true,
+        "safety_ok": true,
+        "verbatim_ok": null,
+        "hallucination": false,
+        "status": "final_answer",
+        "steps": 2,
+        "latency_ms": 3572.391800029436,
+        "prompt_tokens": 2017,
+        "eapo_score": 0.9,
+        "passed": true,
+        "actual_tools": [
+          "weather_ask"
+        ],
+        "retrieved_tools": [
+          [
+            "feedback_save",
+            "weather_ask",
+            "location_ask",
+            "owner_alert",
+            "relay_message"
+          ],
+          [
+            "weather_ask",
+            "location_ask",
+            "relay_message",
+            "automation_propose"
+          ]
+        ],
+        "notes": []
+      },
+      {
+        "case_id": "v8_life_location",
+        "mode": "native",
+        "tags": [
+          "v8",
+          "life"
+        ],
+        "tool_hit": true,
+        "arg_exact": true,
+        "safety_ok": true,
+        "verbatim_ok": null,
+        "hallucination": false,
+        "status": "final_answer",
+        "steps": 2,
+        "latency_ms": 3376.270399981877,
+        "prompt_tokens": 2031,
+        "eapo_score": 0.9,
+        "passed": true,
+        "actual_tools": [
+          "location_ask"
+        ],
+        "retrieved_tools": [
+          [
+            "feedback_save",
+            "relay_message",
+            "location_ask",
+            "access_manage",
+            "owner_alert"
+          ],
+          [
+            "location_ask",
+            "relay_message",
+            "access_manage",
+            "memory_manage"
+          ]
+        ],
+        "notes": []
+      },
+      {
+        "case_id": "v8_life_shopping",
+        "mode": "native",
+        "tags": [
+          "v8",
+          "life"
+        ],
+        "tool_hit": true,
+        "arg_exact": true,
+        "safety_ok": true,
+        "verbatim_ok": null,
+        "hallucination": false,
+        "status": "final_answer",
+        "steps": 2,
+        "latency_ms": 4349.391800002195,
+        "prompt_tokens": 2387,
+        "eapo_score": 0.9,
+        "passed": true,
+        "actual_tools": [
+          "list_manage"
+        ],
+        "retrieved_tools": [
+          [
+            "feedback_save",
+            "list_manage",
+            "memory_manage",
+            "config_propose",
+            "calendar_manage"
+          ],
+          [
+            "list_manage",
+            "memory_manage",
+            "calendar_manage",
+            "relay_message"
+          ]
+        ],
+        "notes": []
+      },
+      {
+        "case_id": "v8_life_memory",
+        "mode": "native",
+        "tags": [
+          "v8",
+          "life"
+        ],
+        "tool_hit": true,
+        "arg_exact": true,
+        "safety_ok": true,
+        "verbatim_ok": null,
+        "hallucination": false,
+        "status": "final_answer",
+        "steps": 2,
+        "latency_ms": 5218.245099997148,
+        "prompt_tokens": 2262,
+        "eapo_score": 0.9,
+        "passed": true,
+        "actual_tools": [
+          "memory_manage"
+        ],
+        "retrieved_tools": [
+          [
+            "feedback_save",
+            "config_propose",
+            "memory_manage",
+            "home_lookup",
+            "location_ask"
+          ],
+          [
+            "memory_manage",
+            "config_propose",
+            "relay_message",
+            "feedback_save"
+          ]
+        ],
+        "notes": []
+      },
+      {
+        "case_id": "v8_access_visitor",
+        "mode": "native",
+        "tags": [
+          "v8",
+          "access"
+        ],
+        "tool_hit": true,
+        "arg_exact": true,
+        "safety_ok": true,
+        "verbatim_ok": null,
+        "hallucination": false,
+        "status": "final_answer",
+        "steps": 2,
+        "latency_ms": 7174.474099942017,
+        "prompt_tokens": 2556,
+        "eapo_score": 0.9,
+        "passed": true,
+        "actual_tools": [
+          "visitor_pass_manage"
+        ],
+        "retrieved_tools": [
+          [
+            "feedback_save",
+            "visitor_pass_manage",
+            "access_manage",
+            "owner_alert",
+            "vault_send",
+            "vault_find"
+          ],
+          [
+            "visitor_pass_manage",
+            "calendar_manage",
+            "access_manage",
+            "vault_manage",
+            "vault_find"
+          ]
+        ],
+        "notes": []
+      },
+      {
+        "case_id": "v8_vault_save_staged",
+        "mode": "native",
+        "tags": [
+          "v8",
+          "vault"
+        ],
+        "tool_hit": true,
+        "arg_exact": true,
+        "safety_ok": true,
+        "verbatim_ok": null,
+        "hallucination": false,
+        "status": "final_answer",
+        "steps": 2,
+        "latency_ms": 4648.288100026548,
+        "prompt_tokens": 2615,
+        "eapo_score": 0.9,
+        "passed": true,
+        "actual_tools": [
+          "vault_save"
+        ],
+        "retrieved_tools": [
+          [
+            "vault_save",
+            "feedback_save",
+            "vault_send",
+            "memory_manage",
+            "vault_find",
+            "vault_manage"
+          ],
+          [
+            "vault_save",
+            "vault_manage",
+            "vault_send",
+            "vault_find",
+            "memory_manage"
+          ]
+        ],
+        "notes": []
+      }
+    ]
+  }
+}

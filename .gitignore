@@ -1,6 +1,8 @@
 # Environment & secrets
 .env
 .env.*
+!.env.example
+!waha/.env.example
 *.pem
 *.key
 
@@ -32,3 +34,11 @@ Desktop.ini
 .idea/
 *.swp
 *.swo
+
+# WAHA local secrets, sessions & media (NEVER commit)
+waha/.env
+waha/.sessions/
+waha/.media/
+
+# Butler local runtime database
+data/

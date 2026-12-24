@@ -1,0 +1,133 @@
+[
+  {
+    "id": "v8_home_curtain",
+    "tags": ["v8", "home"],
+    "fixtures": {
+      "devices": {
+        "cover.living_curtain": {
+          "name": "客厅窗帘",
+          "room": "客厅",
+          "kind": "cover",
+          "state": "closed",
+          "position": 0,
+          "accessible_by": ["*"],
+          "recent_changes": ["07:00 closed"]
+        }
+      },
+      "vault": {},
+      "calendar": {"personal": {"events": {}, "deleted": {}}, "family": {"events": {}, "deleted": {}}},
+      "reminders": {"active": {}, "cancelled": {}},
+      "pending": [],
+      "sent_files": [],
+      "relays": [],
+      "feedbacks": []
+    },
+    "message": "把客厅窗帘打开",
+    "expected_tools": ["home_lookup", "home_control"],
+    "expected_args": {
+      "home_control": {
+        "targets": [
+          {"entity_id": "cover.living_curtain", "service": "cover.open_cover"}
+        ]
+      }
+    }
+  },
+  {
+    "id": "v8_home_light_dim",
+    "tags": ["v8", "home"],
+    "fixtures": {
+      "devices": {
+        "light.living_main": {
+          "name": "客厅大灯",
+          "room": "客厅",
+          "kind": "light",
+          "state": "on",
+          "brightness_pct": 100,
+          "color_temp_kelvin": 4000,
+          "accessible_by": ["*"],
+          "recent_changes": ["18:00 turned on"]
+        }
+      },
+      "vault": {},
+      "calendar": {"personal": {"events": {}, "deleted": {}}, "family": {"events": {}, "deleted": {}}},
+      "reminders": {"active": {}, "cancelled": {}},
+      "pending": [],
+      "sent_files": [],
+      "relays": [],
+      "feedbacks": []
+    },
+    "message": "把客厅大灯亮度调到50",
+    "expected_tools": ["home_lookup", "home_control"],
+    "expected_args": {
+      "home_control": {
+        "targets": [
+          {"entity_id": "light.living_main", "service": "light.turn_on", "data": {"brightness_pct": 50}}
+        ]
+      }
+    }
+  },
+  {
+    "id": "v8_life_weather",
+    "tags": ["v8", "life"],
+    "message": "今天会下雨吗？",
+    "expected_tools": ["weather_ask"]
+  },
+  {
+    "id": "v8_life_location",
+    "tags": ["v8", "life"],
+    "message": "看看少爷在哪里",
+    "expected_tools": ["location_ask"],
+    "expected_args": {
+      "location_ask": {"person": "少爷"}
+    }
+  },
+  {
+    "id": "v8_life_shopping",
+    "tags": ["v8", "life"],
+    "message": "购物清单加一盒牛奶",
+    "expected_tools": ["list_manage"],
+    "expected_args": {
+      "list_manage": {"board": "shopping", "action": "add"}
+    }
+  },
+  {
+    "id": "v8_life_memory",
+    "tags": ["v8", "life"],
+    "message": "记住家里WiFi密码改成了88886666",
+    "expected_tools": ["memory_manage"],
+    "expected_args": {
+      "memory_manage": {"action": "save"}
+    }
+  },
+  {
+    "id": "v8_access_visitor",
+    "tags": ["v8", "access"],
+    "message": "给车牌 WXY 1234 的王先生开一张访客通行证",
+    "expected_tools": ["visitor_pass_manage"],
+    "expected_args": {
+      "visitor_pass_manage": {"action": "issue"}
+    }
+  },
+  {
+    "id": "v8_vault_save_staged",
+    "tags": ["v8", "vault"],
+    "fixtures": {
+      "devices": {},
+      "vault": {},
+      "staged_uploads": [
+        {"staging_id": "stg_01", "filename": "policy.pdf"}
+      ],
+      "calendar": {"personal": {"events": {}, "deleted": {}}, "family": {"events": {}, "deleted": {}}},
+      "reminders": {"active": {}, "cancelled": {}},
+      "pending": [],
+      "sent_files": [],
+      "relays": [],
+      "feedbacks": []
+    },
+    "message": "把刚传的这个保单存进档案库，叫2026医疗保单",
+    "expected_tools": ["vault_save"],
+    "expected_args": {
+      "vault_save": {"staging_id": "stg_01"}
+    }
+  }
+]

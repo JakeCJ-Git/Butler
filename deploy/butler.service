@@ -1,0 +1,34 @@
+[Unit]
+Description=Butler, the family's WhatsApp butler
+# docker: WAHA runs there, and the address Butler listens on appears with it
+Wants=network-online.target
+After=network-online.target docker.service butler-ollama.service
+
+[Service]
+User=butler
+Group=butler
+WorkingDirectory=/opt/butler
+Environment=HOME=/var/lib/butler TZ=Asia/Kuala_Lumpur PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+EnvironmentFile=/etc/butler/butler.env
+ExecStart=/opt/butler/.venv/bin/python -m butler.app
+Restart=on-failure
+RestartSec=10
+
+# Hardening, see https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ReadWritePaths=/var/lib/butler
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+LockPersonality=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

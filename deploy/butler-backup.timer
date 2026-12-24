@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily Butler backup
+
+[Timer]
+OnCalendar=*-*-* 03:30:00 Asia/Kuala_Lumpur
+# a day missed while the server was off is made up
+Persistent=true
+
+[Install]
+WantedBy=timers.target

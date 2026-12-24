@@ -1,0 +1,28 @@
+[Unit]
+Description=Back up Butler's data and check the backup
+
+[Service]
+Type=oneshot
+User=butler
+Group=butler
+WorkingDirectory=/opt/butler
+Environment=HOME=/var/lib/butler TZ=Asia/Kuala_Lumpur PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+EnvironmentFile=/etc/butler/butler.env
+# exit code 1 (and a failed unit) when the new backup does not pass the check
+ExecStart=/opt/butler/.venv/bin/python -m butler.backup make
+
+# Hardening, see https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ReadWritePaths=/var/lib/butler
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+LockPersonality=yes
+UMask=0077

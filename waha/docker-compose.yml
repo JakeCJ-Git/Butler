@@ -1,0 +1,25 @@
+services:
+  waha:
+    image: devlikeapro/waha:${WAHA_IMAGE_TAG:-latest-2026.11.1}
+    container_name: butler-waha
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    env_file:
+      - .env
+    environment:
+      - WHATSAPP_DEFAULT_ENGINE=NOWEB
+      - WAHA_NOWEB_WA_VERSION=auto-web
+      - WHATSAPP_HOOK_URL=http://host.docker.internal:8765/waha/webhook
+      - WHATSAPP_HOOK_EVENTS=message,session.status
+      - WHATSAPP_HOOK_HMAC_KEY=${WHATSAPP_HOOK_HMAC_KEY:-}
+      - WAHA_DASHBOARD_ENABLED=true
+      - TZ=Asia/Kuala_Lumpur
+      # 说明（已核对 WAHA 官方文档 waha.devlike.pro/docs/engines/noweb/#enable-store 及源码 session.noweb.core.ts）：
+      # NOWEB store 没有全局环境变量，必须在创建/启动 session 时设置 config.noweb.store.enabled=true（扫码前设置）。
+      # WahaClient.start_session() 已带上该配置；也可在 WAHA Dashboard 创建 session 时勾选启用。
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./.sessions:/app/.sessions
+      - ./.media:/app/.media
